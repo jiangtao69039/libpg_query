@@ -210,7 +210,7 @@ ifneq ($(shell protoc --version 2>/dev/null | cut -f2 -d" "), $(PROTOC_VERSION))
 endif
 	protoc --cpp_out=. protobuf/pg_query.proto
 
-EXAMPLES = examples/simple examples/scan examples/normalize examples/simple_error examples/normalize_error examples/simple_plpgsql
+EXAMPLES = examples/simple examples/scan examples/normalize examples/simple_error examples/normalize_error examples/simple_plpgsql examples/sql2json
 examples: $(EXAMPLES)
 	examples/simple
 	examples/scan
@@ -236,6 +236,9 @@ examples/normalize_error: examples/normalize_error.c $(ARLIB)
 
 examples/simple_plpgsql: examples/simple_plpgsql.c $(ARLIB)
 	$(CC) $(TEST_CFLAGS) -o $@ -g examples/simple_plpgsql.c $(ARLIB) $(TEST_LDFLAGS)
+
+examples/sql2json: examples/sql2json.c $(ARLIB)
+	$(CC) $(TEST_CFLAGS) -o $@ -g examples/sql2json.c $(ARLIB) $(TEST_LDFLAGS)
 
 TESTS = test/complex test/concurrency test/deparse test/fingerprint test/fingerprint_opts test/is_utility_stmt test/normalize test/normalize_utility test/parse test/parse_opts test/parse_protobuf test/parse_protobuf_opts test/parse_plpgsql test/scan test/split test/summary test/summary_truncate
 test: $(TESTS)
@@ -337,6 +340,12 @@ test/scan: test/scan.c test/scan_tests.c $(ARLIB)
 
 test/split: test/split.c test/split_tests.c $(ARLIB)
 	$(CC) $(TEST_CFLAGS) -o $@ test/split.c $(ARLIB) $(TEST_LDFLAGS)
+
+test/mysplitscanner: test/mysplitscanner.c $(ARLIB)
+	$(CC) $(TEST_CFLAGS) -o $@ test/mysplitscanner.c $(ARLIB) $(TEST_LDFLAGS)
+
+test/mysplitparser: test/mysplitparser.c $(ARLIB)
+	$(CC) $(TEST_CFLAGS) -o $@ test/mysplitparser.c $(ARLIB) $(TEST_LDFLAGS)
 
 prefix = /usr/local
 libdir = $(prefix)/lib
